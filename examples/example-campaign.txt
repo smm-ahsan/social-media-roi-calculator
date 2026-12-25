@@ -1,0 +1,75 @@
+Social Media ROI Calculator — example campaigns
+================================================
+
+Example 1: Profitable Instagram campaign for a small restaurant
+---------------------------------------------------------------
+Command:
+  python3 social_media_roi_calculator.py --spend 500 --impressions 40000 --clicks 1200 --leads 90 --customers 18 --revenue 2700
+
+Output:
+  Social Media ROI Report
+  =======================
+  Ad spend:              €500.00
+  Impressions:           40,000
+  Clicks:                1,200
+  Leads:                 90
+  Customers:             18
+  Revenue:               €2,700.00
+
+  CTR (click-through):   3.00%
+  CPC (cost per click):  €0.42
+  Cost per lead:         €5.56
+  Lead conversion rate:  20.00%
+  Cost per customer:     €27.78
+  ROAS:                  5.40x
+  ROI:                   440.00%
+  Profit:                €2,200.00
+
+  Break-even ROAS is 1.00x: revenue must at least equal ad spend before any other costs.
+  Verdict: Profitable
+
+Reading it: every €1 of ad spend returned €5.40 in revenue, each new
+customer cost €27.78 to acquire, and 1 in 5 leads became a customer.
+
+Example 2: Losing campaign, dollars
+-----------------------------------
+Command:
+  python3 social_media_roi_calculator.py --spend 300 --impressions 15000 --clicks 240 --leads 12 --customers 2 --revenue 180 --currency '$'
+
+Output:
+  Social Media ROI Report
+  =======================
+  Ad spend:              $300.00
+  Impressions:           15,000
+  Clicks:                240
+  Leads:                 12
+  Customers:             2
+  Revenue:               $180.00
+
+  CTR (click-through):   1.60%
+  CPC (cost per click):  $1.25
+  Cost per lead:         $25.00
+  Lead conversion rate:  16.67%
+  Cost per customer:     $150.00
+  ROAS:                  0.60x
+  ROI:                   -40.00%
+  Profit:                -$120.00
+
+  Break-even ROAS is 1.00x: revenue must at least equal ad spend before any other costs.
+  Verdict: Loss
+
+Reading it: ROAS below 1.00x means the campaign lost money before any
+other costs. Cost per customer ($150) is higher than revenue per
+customer ($90), so this campaign should be paused or reworked.
+
+Example 3: CSV row for monthly tracking
+---------------------------------------
+Command:
+  python3 social_media_roi_calculator.py --spend 500 --impressions 40000 --clicks 1200 --leads 90 --customers 18 --revenue 2700 --campaign "June promo" --csv
+
+Output:
+  campaign,spend,impressions,clicks,leads,customers,revenue,ctr_percent,cpc,cost_per_lead,lead_conversion_percent,cost_per_customer,roas,roi_percent,profit,verdict
+  June promo,500,40000,1200,90,18,2700,3,0.4167,5.5556,20,27.7778,5.4,440,2200,Profitable
+
+Tip: keep the header once in your spreadsheet and append one data row
+per campaign per month to compare ROAS and cost per lead over time.
